@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Detail Wisata</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<a href="#kuliner">Kuliner</a>
+<a href="#fasilitas">Fasilitas</a>
+<a href="#event">Event</a>
+<a href="#maps">Maps</a>
+<a href="#galeri">Galeri</a>
+<a href="Page1Wisata.html">Home</a>
+</nav>
+
+<header>
+<h1 id="title"></h1>
+<p id="price"></p>
+</header>
+
+<div class="section">
+
+<div class="box" id="kuliner">
+<h2>Kuliner</h2>
+<div class="food-container" id="foods"></div>
+</div>
+
+<div class="box" id="fasilitas">
+<h2>Fasilitas</h2>
+<div id="facilityList"></div>
+</div>
+
+<div class="box" id="event">
+<h2>Event</h2>
+<div id="eventList"></div>
+</div>
+
+<div class="box" id="maps">
+<h2>Maps</h2>
+<p id="mapsText"></p>
+</div>
+
+<div class="box" id="galeri">
+<h2>Galeri</h2>
+<div class="gallery" id="galleryContainer"></div>
+</div>
+
+</div>
+
+<script>
+
+const data = {
+
+louvre:{
+title:"Louvre Museum – Paris",
+price:"Tiket: €17",
+
+foods:["Macaron","Baguette","Croissant"],
+
+facilities:[
+"Souvenir Shop",
+"Restoran Museum",
+"Ruang Istirahat"
+],
+
+events:[
+"Louvre Art Night",
+"Exhibition of Renaissance Art",
+"Paris Museum Week"
+],
+
+maps:"Paris, France",
+
+gallery:[
+"lv1.jpg",
+"lv2.jpg",
+"lv3.jpg"
+],
+foods:["Macaron","Baguette","Croissant"],
+galleryy:[
+"macaroon.jpg",
+"lv2.jpg",
+"lv3.jpg"
+]
+},
+
+eiffel:{
+title:"Eiffel Tower – Paris",
+price:"Tiket: €26",
+
+foods:["Crêpe","Steak Frites","Soufflé"],
+
+facilities:[
+"Lift Panorama",
+"Restoran 58 Tour Eiffel",
+"Toko Souvenir",
+"Area Foto"
+],
+
+events:[
+"Paris Light Festival",
+"Bastille Day Fireworks",
+"Eiffel Night Show"
+],
+
+maps:"Eiffel Tower Area, Paris",
+
+gallery:[
+"ef1.jpg",
+"ef2.jpg",
+"ef3.jpg"
+]
+},
+
+rome:{
+title:"Colosseum – Roma",
+price:"Tiket: €18",
+
+foods:["Pizza","Pasta Carbonara","Gelato"],
+
+facilities:[
+"Area Duduk",
+"Mini Museum",
+"Gift Shop"
+],
+
+events:[
+"Rome History Week",
+"Ancient Gladiator Show",
+"Roman Culture Festival"
+],
+
+maps:"Rome, Italy",
+
+gallery:[
+"rm1.jpg",
+"rm2.jpg",
+"rm3.jpg"
+],
+
+}
+
+};
+
+const place = new URLSearchParams(window.location.search).get("place");
+const c = data[place];
+
+document.getElementById("title").innerText = c.title;
+document.getElementById("price").innerText = c.price;
+document.getElementById("mapsText").innerText = c.maps;
+
+// KULINER
+c.galleryy.forEach(img=>{
+document.getElementById("foods").innerHTML += `
+<div>
+<img src="${img}">
+</div>
+`;
+});
+
+// FASILITAS
+c.facilities.forEach(f=>{
+document.getElementById("facilityList").innerHTML += `
+<div class="item-box">
+<img src="pink.jpg">
+<p>${f}</p>
+</div>`;
+});
+
+// EVENT
+c.events.forEach(e=>{
+document.getElementById("eventList").innerHTML += `
+<div class="item-box">
+<img src="pink.jpg">
+<p>${e}</p>
+</div>`;
+});
+
+// GALERI
+c.gallery.forEach(img=>{
+document.getElementById("galleryContainer").innerHTML += `
+<img src="${img}">
+`;
+});
+
+</script>
+
+</body>
+</html>

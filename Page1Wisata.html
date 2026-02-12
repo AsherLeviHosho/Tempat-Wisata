@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Wisata Eropa</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+    /* HEADER DENGAN BACKGROUND LEBIH KECIL */
+    header{
+        background-image: url("banner.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        text-align: center;
+        color: white;
+        padding: 40px 20px; /* tadinya 80px, sekarang lebih kecil */
+    }
+    
+    /* Overlay biar teks jelas */
+    header::before{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.35);
+    }
+    
+    header h1{
+        font-size: 32px;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+    
+    header p{
+        font-size: 16px;
+        margin-top: 8px;
+        position: relative;
+        z-index: 1;
+    }
+    </style>
+    
+
+
+</style>
+
+</head>
+<body>
+
+<nav>
+<a href="Page1Wisata.html">Home</a>
+<a href="detail.html?place=louvre">Louvre</a>
+<a href="detail.html?place=eiffel">Eiffel</a>
+<a href="detail.html?place=rome">Rome</a>
+</nav>
+
+<header>
+<h1>Wisata Eropa</h1>
+<p>Pilih destinasi favoritmu</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<img src="louvre.jpg">
+<div class="card-content">
+<h3>Paris – Louvre Museum</h3>
+<p>Museum seni terbesar di dunia.</p>
+<a href="detail.html?place=louvre" class="btn">View Details</a>
+</div>
+</div>
+
+<div class="card">
+<img src="Eiffel.jpg">
+<div class="card-content">
+<h3>Paris – Eiffel Tower</h3>
+<p>Ikon romantis kota Paris.</p>
+<a href="detail.html?place=eiffel" class="btn">View Details</a>
+</div>
+</div>
+
+<div class="card">
+<img src="Colosseum.jpg">
+<div class="card-content">
+<h3>Colosseum – Roma</h3>
+<p>Bangunan bersejarah Romawi.</p>
+<a href="detail.html?place=rome" class="btn">View Details</a>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
